@@ -1,0 +1,56 @@
+# Rule-Based Algorithm Configuration for Drug Procurement
+# This configuration file defines parameters for rule-based heuristic agent
+# 
+# 理论依据：
+# 1. Cost-Plus Pricing（成本加成定价）：制药行业的主流定价策略
+# 2. 中国集采政策实证研究：NVBP改革显著降低了企业的markup
+# 3. 企业类型差异：原研药、仿制药采用不同的markup策略
+#
+# 参考文献：
+# - Yan et al. (2025), "Impact of national volume-based procurement reform 
+#   on the markup of pharmaceutical firms", Cost Effectiveness and Resource Allocation
+# - Wang et al. (2021), "Influence of Chinese National Centralized Drug 
+#   Procurement on the price of policy-related drugs", BMC Public Health
+
+# Algorithm name
+algorithm: rule_based
+
+# Training parameters
+# Note: Rule-based agent does not require training, but we still run episodes for evaluation
+# 优化说明：Rule-based策略是固定的，不需要学习，因此只需要少量episode评估性能稳定性
+# 从100减少到50可以显著提升效率，同时保持统计可靠性
+n_episodes: 50  # Number of evaluation episodes (reduced from 100 for efficiency)
+episode_length: 100  # Length of each episode (aligned with RL algorithms)
+eval_interval: 10  # Evaluation interval
+save_interval: 50  # Save interval (rule-based agent has no model to save)
+eval_episodes: 5  # 后评估轮数，输出结果与EconGym保持一致
+
+# Rule-based strategy parameters
+# These parameters define the markup strategy for different enterprise types
+# 
+# Markup parameters are based on empirical research:
+# - typeA (original drug): 20% base markup (with 5% std)
+# - typeB (medium generic): 14% base markup (with 4% std)
+# - typeC/D (small generic): 8.5% base markup (with 3.5% std)
+# 
+# Additional adjustments:
+# - Self-produced raw materials: +1.5% to +3% markup
+# - High-value drugs (Pmax > 100): +10% markup multiplier
+# - Low-value drugs (Pmax <= 10): -10% markup multiplier
+
+# Environment parameters (can be overridden by command line)
+drug_id: drug_68  # Drug ID to evaluate
+seed: 42  # Random seed for reproducibility
+
+# Device configuration
+# Rule-based agent runs on CPU (no GPU needed)
+cuda: false
+
+# SwanLab monitoring configuration
+# SwanLab是一个国内的实验跟踪工具，类似于WandB
+use_swanlab: false  # 是否启用SwanLab监控（默认关闭）
+swanlab_project: "Drug-Procurement-RuleBased"  # SwanLab项目名称
+swanlab_entity: ""  # SwanLab团队/用户名（留空则使用默认）
+
+# Output parameters
+output_dir: result  # Output directory for results

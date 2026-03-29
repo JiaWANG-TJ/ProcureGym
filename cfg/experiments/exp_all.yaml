@@ -1,0 +1,35 @@
+# 批量运行所有敏感性实验的主配置
+# 文件位置：cfg/experiments/exp_all.yaml
+# 使用方法：python run_experiment.py --batch-config cfg/experiments/exp_all.yaml
+# 一键执行命令：python run_experiment.py --batch-config cfg/experiments/exp_all.yaml --algorithms ippo mappo rule_based --auto-analyze --n_episodes 1000 --episode_length 50 
+# 一键执行命令llm：python run_experiment.py --batch-config cfg/experiments/exp_all.yaml --algorithms llm --n_episodes 1 --episode_length 50 --auto-analyze
+batch:
+  name: "all_sensitivity_experiments"
+  description: "批量运行所有参数敏感性分析实验"
+
+experiments:
+  - config: "cfg/experiments/exp_rho.yaml"
+    enabled: true
+    description: "首年约定采购量比例敏感性"
+  - config: "cfg/experiments/exp_Pmax.yaml"
+    enabled: true
+    description: "最高有效申报价敏感性"
+  - config: "cfg/experiments/exp_Ci.yaml"
+    enabled: true
+    description: "原料药成本敏感性"
+  - config: "cfg/experiments/exp_Q0.yaml"
+    enabled: true
+    description: "需求量敏感性"
+  - config: "cfg/experiments/exp_Qe.yaml"
+    enabled: true
+    description: "非集采执行量敏感性"
+
+defaults:
+  round_id: 2
+  algorithms: ["ippo", "mappo", "rule_based", "llm"]
+  drug_ids: "all"
+
+output:
+  base_dir: "result"
+  analysis_dir: "result/sensitivity_analysis"
+  auto_analyze: true

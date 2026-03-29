@@ -1,0 +1,63 @@
+# LLM Algorithm Configuration for Drug Procurement
+# This configuration file defines parameters for LLM-based agent
+
+# Algorithm name
+algorithm: llm
+
+# Training parameters
+# 优化说明：LLM策略基于固定prompt，不需要学习，因此只需要少量episode评估性能
+# 从1000减少到10可以显著提升效率（100倍加速），同时保持统计可靠性
+# LLM API调用速度慢，减少episode数可以大幅缩短训练时间
+n_episodes: 10  # Number of evaluation episodes (reduced from 1000 for efficiency)
+episode_length: 30  # Length of each episode (reduced for faster evaluation)
+eval_interval: 5  # Evaluation interval
+save_interval: 10  # Save interval
+eval_episodes: 3  # 后评估轮数，避免LLM API调用成本过高
+
+# LLM mode: 'API' for ModelScope API or 'vllm' for local server
+# Switch between modes using: python main.py --algorithm llm --llm_mode [API|vllm]
+llm_mode: vllm
+
+# Model configuration
+# Note: When llm_mode='vllm', the model_name will be auto-detected from the VLLM server
+# The model_name below is only used for ModelScope API mode
+model_name: Qwen/Qwen2.5-7B-Instruct  # Model ID for ModelScope API (ignored in VLLM mode)
+temperature: 0.7  # Sampling temperature (0.0-1.0, lower = more deterministic)
+max_tokens: 512  # Maximum tokens in response (对于简单的报价任务，128足够了，可以大幅提升推理速度)
+
+# API retry configuration
+max_retries: 50  # Maximum number of retries for failed API calls
+retry_delay: 2  # Initial delay between retries (seconds)
+
+# VLLM server configuration (only used when llm_mode='vllm')
+# Make sure your VLLM server is running before starting training
+# Example command to start VLLM server:
+#   export TORCH_CUDA_ARCH_LIST="8.9+PTX"
+#   vllm serve /path/to/model \
+#     --host 0.0.0.0 \
+#     --port 8000 \
+#     --trust-remote-code \
+#     --tensor-parallel-size 2 \
+#     --gpu-memory-utilization 0.9 \
+#     --max-model-len 10240
+vllm_host: localhost
+vllm_port: 8000
+use_concurrent: true  # Use concurrent requests for VLLM mode
+
+# Environment parameters (can be overridden by command line)
+drug_id: drug_68
+seed: 42
+
+# Device configuration
+# Note: When using VLLM mode, GPU will be automatically enabled for better performance
+# The VLLM server itself runs on GPU, but the agent code runs on CPU
+cuda: false  # Set to true to use GPU for agent operations (auto-enabled for VLLM mode)
+
+# SwanLab monitoring configuration
+# SwanLab是一个国内的实验跟踪工具，类似于WandB
+use_swanlab: false  # 是否启用SwanLab监控（默认关闭）
+swanlab_project: "Drug-Procurement-LLM"  # SwanLab项目名称
+swanlab_entity: ""  # SwanLab团队/用户名（留空则使用默认）
+
+# Output parameters
+output_dir: result  # 输出目录

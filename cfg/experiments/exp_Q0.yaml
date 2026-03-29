@@ -1,0 +1,24 @@
+# Q0实验：需求量变动敏感性分析
+# 文件位置：cfg/experiments/exp_Q0.yaml
+# 使用方法：python run_experiment.py --config cfg/experiments/exp_Q0.yaml --n_episodes 1000 --episode_length 50 --algorithms ippo mappo rule_based
+
+experiment:
+  name: "Q0_sensitivity"
+  description: "需求量变动敏感性分析"
+  target_param: "Q0"
+
+parameters:
+  round_id: 2
+  drug_ids: "all"  # 批次2所有药品
+  algorithms: ["ippo", "mappo", "rule_based", "llm"]
+
+scaling:
+  mode: "relative"  # Q0使用相对倍数
+  values: [0.5, 1.0, 2.0]
+
+output:
+  base_dir: "result"
+  experiment_suffix: "Q0"
+  value_prefix: "Q0_"
+  value_suffix: "x"
+  # 输出路径示例：result/round_id_2_Q0/Q0_0.5x/drug_68/ippo

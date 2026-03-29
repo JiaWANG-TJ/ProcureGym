@@ -1,0 +1,24 @@
+# Pmax实验：最高有效申报价敏感性分析
+# 文件位置：cfg/experiments/exp_Pmax.yaml
+# 使用方法：python run_experiment.py --config cfg/experiments/exp_Pmax.yaml  --drug-ids drug_68   --n_episodes 1000 --episode_length 50 --algorithms ippo mappo rule_based
+
+experiment:
+  name: "Pmax_sensitivity"
+  description: "最高有效申报价敏感性分析"
+  target_param: "Pmax"
+
+parameters:
+  round_id: 2
+  drug_ids: "all"  # 批次2所有药品
+  algorithms: ["ippo", "mappo", "rule_based", "llm"]
+
+scaling:
+  mode: "relative"  # Pmax使用相对倍数
+  values: [0.5, 1.0, 1.5]
+
+output:
+  base_dir: "result"
+  experiment_suffix: "Pmax"
+  value_prefix: "Pmax_"
+  value_suffix: "x"
+  # 输出路径示例：result/round_id_2_Pmax/Pmax_0.5x/drug_68/ippo

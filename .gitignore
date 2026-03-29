@@ -1,0 +1,43 @@
+# Ignore result folder
+result/
+
+# Ignore test folder
+test/
+
+# Ignore zip file
+MDP_Drug-Procurement-v1-1028.zip
+
+# Ignore analyze_training_results.py
+analyze_training_results.py
+analyze_results.py
+code_review_report.md
+
+docs/
+demo/
+paper/
+
+analysis/
+
+.spec-workflow/
+
+.claude/
+
+开发文档/
+
+run_sensitivity_analysis.py
+sensitivity_analyzer.py
+
+__pycache__/
+nul
+问题诊断报告_2025-11-13.md
+
+# demo文件夹缓存和模型文件
+demo/__pycache__/
+demo/huggingface/
+
+# 数据分析文件夹
+data_analysis/
+
+# 输入数据：默认忽略，仅保留当前公开版本
+input_data/*
+!input_data/drug_input_allsample - rounds_all.xlsx

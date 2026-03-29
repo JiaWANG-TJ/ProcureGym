@@ -1,0 +1,24 @@
+# rho实验：首年约定采购量比例敏感性分析
+# 文件位置：cfg/experiments/exp_rho.yaml
+# 使用方法：python run_experiment.py --config cfg/experiments/exp_rho.yaml
+
+experiment:
+  name: "rho_sensitivity"
+  description: "首年约定采购量比例敏感性分析"
+  target_param: "rho"
+
+parameters:
+  round_id: 2
+  drug_ids: "all"  # 批次2所有药品
+  algorithms: ["ippo", "mappo", "rule_based", "llm"]
+
+scaling:
+  mode: "absolute"  # rho使用绝对值直接替换
+  values: [0.5, 0.75, 0.9]
+
+output:
+  base_dir: "result"
+  experiment_suffix: "rho"
+  value_prefix: "rho_"
+  value_suffix: ""
+  # 输出路径示例：result/round_id_2_rho/rho_0.5/drug_68/ippo

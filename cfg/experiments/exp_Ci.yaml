@@ -1,0 +1,26 @@
+# Ci实验：原料药价格上涨敏感性分析
+# 文件位置：cfg/experiments/exp_Ci.yaml
+# 使用方法：python run_experiment.py --config cfg/experiments/exp_Ci.yaml --drug-ids drug_68   --n_episodes 1000 --episode_length 50 --algorithms ippo mappo rule_based
+# 使用方法：python run_experiment.py --config cfg/experiments/exp_Ci.yaml --n_episodes 1000 --episode_length 50 --algorithms ippo mappo rule_based
+
+experiment:
+  name: "Ci_sensitivity"
+  description: "原料药价格上涨敏感性分析"
+  target_param: "costs"
+
+parameters:
+  round_id: 2
+  drug_ids: "all"  # 批次2所有药品
+  algorithms: ["ippo", "mappo", "rule_based", "llm"]
+
+scaling:
+  mode: "relative"  # Ci使用相对倍数（采样后缩放）
+  values: [1.0, 1.5, 2.0]
+  apply_after_sampling: true  # 关键：在成本采样后应用缩放
+
+output:
+  base_dir: "result"
+  experiment_suffix: "Ci"
+  value_prefix: "Ci_"
+  value_suffix: "x"
+  # 输出路径示例：result/round_id_2_Ci/Ci_1.5x/drug_68/ippo
